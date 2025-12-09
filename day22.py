@@ -1,0 +1,5 @@
+s=input()
+k=list(s)
+print(k)
+st=set(k)
+print(st)

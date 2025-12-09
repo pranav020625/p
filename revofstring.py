@@ -1,0 +1,9 @@
+s=input()
+l=s.split()
+i=len(l)-1
+l1=[]
+print(l)
+while(i>=0):
+    l1.append(l[i][::-1])
+    i=i-1
+print(*l1)

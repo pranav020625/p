@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text-to-Speech</title>
+</head>
+<body>
+    <h1>Text-to-Speech</h1>
+    <textarea id="text-to-speech" placeholder="Enter text..."></textarea>
+    <br>
+    <button id="play">Play</button>
+    <button id="reset">Reset</button>
+    
+    <script>
+        document.getElementById('play').addEventListener('click', function () {
+            var text = document.getElementById('text-to-speech').value;
+            fetch('/play', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-www-form-urlencoded'
+                },
+                body: 'text=' + encodeURIComponent(text)
+            }).then(function(response) {
+                // Handle the response here (if needed)
+            });
+        });
+
+        document.getElementById('reset').addEventListener('click', function () {
+            fetch('/reset', {
+                method: 'POST'
+            }).then(function(response) {
+                // Handle the response here (if needed)
+            });
+        });
+    </script>
+</body>
+</html>
+
